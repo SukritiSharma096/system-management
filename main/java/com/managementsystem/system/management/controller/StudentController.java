@@ -15,7 +15,7 @@ public class StudentController {
     @Autowired
     private StudentService studentService;
 
-    @GetMapping
+    @GetMapping("/all")
     public List<Student> getAllStudents() {
         return studentService.getAllStudents();
     }
@@ -25,7 +25,7 @@ public class StudentController {
         return studentService.getStudent(id);
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public Student createStudent(@RequestBody Student student) {
         return studentService.saveStudent(student);
     }

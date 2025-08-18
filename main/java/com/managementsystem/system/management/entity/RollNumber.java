@@ -15,11 +15,13 @@ public class RollNumber {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private Long rollNumber;
-    private String assignTo;
+//    private String assignTo;
 
-    @OneToOne(mappedBy = "roll")
-    @JsonBackReference
-    private Student student;
+//    @OneToOne(mappedBy = "roll")
+//    @JsonBackReference
+//    private Student student;
+@OneToOne(mappedBy = "rollNumber")
+@JsonBackReference
+private Student student;
 }

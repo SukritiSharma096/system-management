@@ -2,6 +2,7 @@ package com.managementsystem.system.management.service;
 
 import com.managementsystem.system.management.entity.RollNumber;
 import com.managementsystem.system.management.repository.RollNumberRepository;
+import com.managementsystem.system.management.repository.SubjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,6 +12,10 @@ import java.util.List;
 public class RollNumberService {
     @Autowired
     private RollNumberRepository rollRepo;
+
+
+    @Autowired
+    private SubjectRepository subjectRepo;
 
     public List<RollNumber> getAllRollNumbers() {
         return rollRepo.findAll();
@@ -27,7 +32,7 @@ public class RollNumberService {
     public RollNumber updateRollNumber(Long id, RollNumber rollNumber) {
         RollNumber existing = getRollNumber(id);
         existing.setRollNumber(rollNumber.getRollNumber());
-        existing.setAssignTo(rollNumber.getAssignTo());
+//        existing.setAssignTo(rollNumber.getAssignTo());
         return rollRepo.save(existing);
     }
 

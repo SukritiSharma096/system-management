@@ -4,6 +4,7 @@ import com.managementsystem.system.management.entity.RollNumber;
 import com.managementsystem.system.management.entity.Student;
 import com.managementsystem.system.management.repository.RollNumberRepository;
 import com.managementsystem.system.management.repository.StudentRepository;
+import com.managementsystem.system.management.repository.SubjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +18,9 @@ public class StudentService {
 
     @Autowired
     private RollNumberRepository rollRepo;
+
+    @Autowired
+    private SubjectRepository subjectRepo;
 
     public List<Student> getAllStudents() {
         return studentRepo.findAll();
@@ -38,8 +42,8 @@ public class StudentService {
         Student student = studentRepo.findById(studentId).orElseThrow();
         RollNumber roll = rollRepo.findById(rollId).orElseThrow();
 
-        student.setRoll(roll);
-        roll.setAssignTo(student.getName());
+//        student.setRoll(roll);
+//        roll.setAssignTo(student.getName());
 
         rollRepo.save(roll);
         return studentRepo.save(student);

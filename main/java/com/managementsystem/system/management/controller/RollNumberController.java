@@ -16,7 +16,7 @@ public class RollNumberController {
     @Autowired
     private RollNumberService rollService;
 
-    @GetMapping
+    @GetMapping("/all")
     public List<RollNumber> getAllRollNumbers() {
         return rollService.getAllRollNumbers();
     }
@@ -26,7 +26,7 @@ public class RollNumberController {
         return rollService.getRollNumber(id);
     }
 
-    @PostMapping
+    @PostMapping("/add")
     public RollNumber createRollNumber(@RequestBody RollNumber rollNumber) {
         return rollService.saveRollNumber(rollNumber);
     }

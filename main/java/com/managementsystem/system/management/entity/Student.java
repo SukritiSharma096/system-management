@@ -6,6 +6,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import com.managementsystem.system.management.entity.Subjects;
+
+
+import javax.security.auth.Subject;
+import java.util.List;
+
 @Entity
 @Data
 @AllArgsConstructor
@@ -20,10 +26,16 @@ public class Student {
     private String email;
     private String address;
 
-    @OneToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    @JoinColumn(name = "roll_id", referencedColumnName = "id")
+    // One student has one roll number
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "roll_number_id", referencedColumnName = "id")
     @JsonManagedReference
-    private RollNumber roll;
+    private RollNumber rollNumber;
+
+    // One student has many subjects
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "student_id")
+    private List<Subjects> subjects;
 }
 
 
